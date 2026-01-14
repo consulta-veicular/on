@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestclass - Indústria e Comércio de Roupas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vestclass-primary: #2a3b8f;
+            --vestclass-secondary: #e63946;
+            --vestclass-accent: #1d3557;
+            --vestclass-light: #f1faee;
+            --vestclass-dark: #0d1b2a;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: var(--vestclass-primary) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--vestclass-secondary);
+            border-color: var(--vestclass-secondary);
+            padding: 0.6rem 1.8rem;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c1121f;
+            border-color: #c1121f;
+        }
+        
+        .btn-outline-primary {
+            color: var(--vestclass-primary);
+            border-color: var(--vestclass-primary);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--vestclass-primary);
+            border-color: var(--vestclass-primary);
+            color: white;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(42, 59, 143, 0.9), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+        
+        .section-title {
+            color: var(--vestclass-primary);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--vestclass-secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .section-title.center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .icon-box {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .icon-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .icon-box i {
+            font-size: 3rem;
+            color: var(--vestclass-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .icon-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--vestclass-accent);
+        }
+        
+        .about-section {
+            background-color: var(--vestclass-light);
+            padding: 5rem 0;
+        }
+        
+        .highlight-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--vestclass-secondary);
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--vestclass-accent);
+        }
+        
+        .products-section {
+            padding: 5rem 0;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .product-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .product-card h5 {
+            color: var(--vestclass-primary);
+            font-weight: 700;
+        }
+        
+        .contact-section {
+            background-color: var(--vestclass-accent);
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .contact-section .section-title {
+            color: white;
+        }
+        
+        .contact-section .section-title:after {
+            background-color: var(--vestclass-secondary);
+        }
+        
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--vestclass-secondary);
+            margin-right: 1rem;
+        }
+        
+        footer {
+            background-color: var(--vestclass-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .cta-button {
+            font-size: 1.1rem;
+            padding: 0.8rem 2.5rem;
+            margin: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-shop-window me-2"></i>Vestclass
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produtos">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-primary" href="#contato">
+                            <i class="bi bi-telephone me-2"></i>Fale Conosco
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">Vestclass Indústria e Comércio de Roupas</h1>
+                    <p class="hero-subtitle">Confeccionamos peças de vestuário com qualidade, estilo e compromisso desde 2019. Nossa paixão é vestir o Brasil com elegância e conforto.</p>
+                    <div>
+                        <a href="#produtos" class="btn btn-primary cta-button">
+                            <i class="bi bi-grid-3x3-gap me-2"></i>Conheça Nossos Produtos
+                        </a>
+                        <a href="#sobre" class="btn btn-outline-light cta-button">
+                            <i class="bi bi-info-circle me-2"></i>Saiba Mais
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block text-center">
+                    <i class="bi bi-shop" style="font-size: 12rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="bi bi-award"></i>
+                        <h3>Qualidade Garantida</h3>
+                        <p>Utilizamos materiais de alta qualidade e processos rigorosos para garantir durabilidade e conforto em cada peça.</p>
+                        <a href="#sobre" class="btn btn-outline-primary btn-sm">Saiba mais</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="bi bi-truck"></i>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entregamos em todo o Brasil com prazos otimizados e rastreamento em tempo real para sua comodidade.</p>
+                        <a href="#contato" class="btn btn-outline-primary btn-sm">Consultar prazo</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="bi bi-people"></i>
+                        <h3>Atendimento Personalizado</h3>
+                        <p>Nossa equipe está sempre pronta para oferecer um atendimento diferenciado e soluções sob medida.</p>
+                        <a href="#contato" class="btn btn-outline-primary btn-sm">Fale conosco</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Sobre a Vestclass</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="highlight-box mb-4 mb-lg-0">
+                        <h3 class="mb-3">Nossa História</h3>
+                        <p>A <strong>Vestclass Indústria e Comércio de Roupas LTDA</strong> foi fundada em <strong>04 de setembro de 2019</strong> na cidade de <strong>São Paulo - SP</strong>, com o objetivo de fornecer peças de vestuário de alta qualidade para o mercado brasileiro.</p>
+                        <p>Nossa atividade principal, conforme a Receita Federal, é <strong>14.12-6-01 - Confecção de peças de vestuário, exceto roupas íntimas e as confeccionadas sob medida</strong>.</p>
+                        <p>Com CNPJ <strong>34.766.455/0001-34</strong>, mantemos nossa situação cadastral <strong class="text-success">ATIVA</strong> e em pleno funcionamento, sempre comprometidos com a excelência e satisfação dos nossos clientes.</p>
+                        <a href="#contato" class="btn btn-primary mt-3">
+                            <i class="bi bi-chat-dots me-2"></i>Entre em Contato
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="highlight-box">
+                        <h3 class="mb-3">Informações da Empresa</h3>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-building me-2"></i>Razão Social</div>
+                            <div>Vestclass Indústria e Comércio de Roupas LTDA</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-file-text me-2"></i>CNPJ</div>
+                            <div>34.766.455/0001-34</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-calendar-event me-2"></i>Data de Fundação</div>
+                            <div>04 de setembro de 2019</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-geo-alt me-2"></i>Localização</div>
+                            <div>São Paulo - São Paulo</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-check-circle me-2"></i>Situação Cadastral</div>
+                            <div class="text-success">Ativa</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="bi bi-briefcase me-2"></i>Atividade Principal</div>
+                            <div>Confeccção de peças de vestuário, exceto roupas íntimas e as confeccionadas sob medida</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="products-section">
+        <div class="container">
+            <h2 class="section-title center text-center">Nossos Produtos</h2>
+            <p class="text-center mb-5">Confeccionamos uma ampla variedade de peças de vestuário para atender diferentes estilos e necessidades.</p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Camisetas">
+                        <div class="card-body">
+                            <h5 class="card-title">Camisetas e Polos</h5>
+                            <p class="card-text">Confeccionadas com algodão de alta qualidade, disponíveis em diversos modelos, cores e estampas.</p>
+                            <a href="#contato" class="btn btn-primary">Solicitar Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Calças">
+                        <div class="card-body">
+                            <h5 class="card-title">Calças e Bermudas</h5>
+                            <p class="card-text">Peças confeccionadas com tecidos resistentes e confortáveis para o dia a dia ou ocasiões especiais.</p>
+                            <a href="#contato" class="btn btn-primary">Solicitar Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Casacos">
+                        <div class="card-body">
+                            <h5 class="card-title">Casacos e Jaquetas</h5>
+                            <p class="card-text">Proteção e estilo para os dias mais frios, com designs modernos e materiais de alta durabilidade.</p>
+                            <a href="#contato" class="btn btn-primary">Solicitar Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#contato" class="btn btn-primary btn-lg">
+                    <i class="bi bi-card-checklist me-2"></i>Solicitar Catálogo Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact-section">
+        <div class="container">
+            <h2 class="section-title center text-center">Entre em Contato</h2>
+            <p class="text-center mb-5">Entre em contato conosco para solicitar orçamentos, catálogos ou tirar dúvidas sobre nossos produtos.</p>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-info d-flex align-items-start">
+                                <i class="bi bi-geo-alt mt-1"></i>
+                                <div>
+                                    <h5>Endereço</h5>
+                                    <p>São Paulo - São Paulo, Brasil</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-info d-flex align-items-start">
+                                <i class="bi bi-envelope mt-1"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>contato@vestclass.com.br</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-info d-flex align-items-start">
+                                <i class="bi bi-telephone mt-1"></i>
+                                <div>
+                                    <h5>Telefone</h5>
+                                    <p>(11) 99999-9999</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-info d-flex align-items-start">
+                                <i class="bi bi-clock mt-1"></i>
+                                <div>
+                                    <h5>Horário de Atendimento</h5>
+                                    <p>Segunda a Sexta: 8h às 18h</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="tel:11999999999" class="btn btn-primary me-3">
+                            <i class="bi bi-telephone me-2"></i>Ligar Agora
+                        </a>
+                        <a href="mailto:contato@vestclass.com.br" class="btn btn-outline-light">
+                            <i class="bi bi-envelope me-2"></i>Enviar Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="bi bi-shop-window me-2"></i>Vestclass
+                    </h4>
+                    <p>Indústria e Comércio de Roupas LTDA</p>
+                    <p>Confeccionando qualidade e estilo desde 2019.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Links Rápidos</h5>
+                    <div class="footer-links">
+                        <a href="#inicio">Início</a>
+                        <a href="#sobre">Sobre a Empresa</a>
+                        <a href="#produtos">Nossos Produtos</a>
+                        <a href="#contato">Fale Conosco</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Siga-nos</h5>
+                    <div>
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-linkedin" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-whatsapp" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#inicio" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-arrow-up-circle me-1"></i>Voltar ao Topo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Vestclass Indústria e Comércio de Roupas LTDA. CNPJ: 34.766.455/0001-34. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Adiciona scroll suave para os links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Adiciona classe active na navegação conforme scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
